@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Bolgarinou | بيع اللي تحب عليه</title>
+<style>
+:root{--ink:#172033;--muted:#667085;--brand:#176b55;--brand2:#e7f4ef;--line:#e7eaf0;--bg:#f6f8f7;--white:#fff}
+*{box-sizing:border-box}body{margin:0;font-family:system-ui,-apple-system,"Segoe UI",Tahoma,Arial,sans-serif;background:var(--bg);color:var(--ink)}
+header{background:var(--white);border-bottom:1px solid var(--line);position:sticky;top:0;z-index:5}
+.wrap{max-width:1120px;margin:auto;padding:16px}
+.nav{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+.logo{font-size:25px;font-weight:900;color:var(--brand)}.tag{color:var(--muted);font-size:13px}
+button,.btn{border:0;border-radius:12px;padding:11px 16px;background:var(--brand);color:white;font-weight:700;cursor:pointer}
+button.secondary{background:var(--brand2);color:var(--brand)}input,select,textarea{font:inherit;border:1px solid var(--line);border-radius:11px;padding:12px;background:#fff;width:100%;color:var(--ink)}
+.hero{padding:35px 18px;background:linear-gradient(120deg,#e7f4ef,#f8fbfa);border-radius:20px;margin:22px 0}
+.hero h1{font-size:clamp(27px,5vw,42px);margin:0 0 8px}.hero p{color:var(--muted);margin:0 0 20px}
+.search{display:grid;grid-template-columns:1fr auto;gap:8px;max-width:650px}
+.tools{display:flex;gap:9px;flex-wrap:wrap;margin:18px 0}.tools>*{width:auto;min-width:150px}
+h2{font-size:22px;margin:24px 0 14px}.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:14px}
+.card{background:white;border:1px solid var(--line);border-radius:16px;overflow:hidden}.photo{height:155px;background:#edf1ef;display:grid;place-items:center;color:#82918b;font-size:42px}.photo img{width:100%;height:100%;object-fit:cover}.info{padding:13px}.price{font-weight:900;color:var(--brand);font-size:19px}.muted{color:var(--muted);font-size:13px}.row{display:flex;justify-content:space-between;gap:8px;align-items:center}.pill{display:inline-block;background:var(--brand2);color:var(--brand);padding:4px 9px;border-radius:30px;font-size:12px}
+.panel{background:white;border:1px solid var(--line);border-radius:16px;padding:18px;margin:22px 0}.formgrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}.full{grid-column:1/-1}.field label{display:block;font-size:13px;font-weight:700;margin-bottom:6px}
+footer{text-align:center;color:var(--muted);padding:28px 12px;font-size:13px}
+.notice{background:#fff8e7;border:1px solid #f2dfae;padding:12px;border-radius:12px;color:#765b1d;font-size:13px}
+.stars{color:#d99b13;letter-spacing:2px}
+@media(max-width:600px){.formgrid{grid-template-columns:1fr}.search{grid-template-columns:1fr}.tools>*{flex:1}.wrap{padding:13px}}
+</style>
+</head>
+<body>
+<header><div class="wrap nav"><div><div class="logo">Bolgarinou</div><div class="tag">بيع اللي تحب عليه</div></div><button onclick="document.querySelector('#add').scrollIntoView({behavior:'smooth'})">＋ أضف إعلان</button></div></header>
+<main class="wrap">
+<section class="hero"><h1>اشري وبيع في تونس بكل سهولة</h1><p>منصة تجريبية للإعلانات بين الناس — اختار الصنف، فتّش، واكتشف العروض.</p>
+<div class="search"><input id="q" placeholder="شنوّة تحب تلوّج عليه؟" oninput="render()"><button onclick="render()">فتّش</button></div></section>
+<div class="tools"><select id="cat" onchange="render()"><option value="">كل الأصناف</option><option>إلكترونيات</option><option>ملابس</option><option>أثاث</option><option>رياضة</option><option>سيارات</option><option>أخرى</option></select>
+<select id="gov" onchange="render()"><option value="">كل الولايات</option></select></div>
+<div class="row"><h2>آخر الإعلانات</h2><span class="muted" id="count"></span></div>
+<div class="grid" id="listings"></div>
+<section class="panel" id="add"><h2>أضف إعلان جديد</h2><div class="notice">هذه نسخة تجريبية: الإعلان يظهر في نفس المتصفح فقط، ولا يصل تلقائياً لبقية الزوار.</div><form id="listingForm" class="formgrid" style="margin-top:14px">
+<div class="field"><label>عنوان الإعلان</label><input name="title" required maxlength="70" placeholder="مثال: هاتف مستعمل"></div>
+<div class="field"><label>السعر بالدينار</label><input name="price" type="number" min="0" required placeholder="مثال: 450"></div>
+<div class="field"><label>الصنف</label><select name="category"><option>إلكترونيات</option><option>ملابس</option><option>أثاث</option><option>رياضة</option><option>سيارات</option><option>أخرى</option></select></div>
+<div class="field"><label>الولاية</label><select name="governorate" id="formGov" required></select></div>
+<div class="field"><label>المدينة / المعتمدية</label><input name="city" placeholder="اكتب المنطقة"></div>
+<div class="field"><label>صورة الإعلان</label><input name="photo" type="file" accept="image/*"></div>
+<div class="field full"><label>وصف الإعلان</label><textarea name="description" rows="3" maxlength="500" placeholder="اكتب تفاصيل واضحة..."></textarea></div>
+<div class="full"><button type="submit">نشر الإعلان التجريبي</button></div>
+</form></section>
+<section class="panel"><h2>تقييم المنصة</h2><p class="muted">قيّم تجربتك في هذه النسخة التجريبية.</p><div class="row" style="max-width:300px"><select id="rating"><option value="5">★★★★★ ممتازة</option><option value="4">★★★★ جيدة</option><option value="3">★★★ متوسطة</option><option value="2">★★ ضعيفة</option><option value="1">★ سيئة</option></select><button onclick="rate()">إرسال</button></div><p id="ratingMsg" class="muted"></p></section>
+<section class="panel"><h2>قواعد النشر والسلامة</h2><ul><li>ممنوع نشر الأسلحة والمواد الخطرة والمخدرات والأدوية المقيّدة والمنتجات الممنوعة قانونياً.</li><li>ممنوع الاحتيال أو نشر معلومات شخصية للغير أو صور دون إذن.</li><li>تثبّت من السلعة والبائع قبل أي عملية شراء، ولا تبعث فلوس مسبقاً لشخص مجهول.</li><li>أي إعلان مخالف يجب الإبلاغ عنه ومراجعته قبل النشر في النسخة الحقيقية.</li></ul><div class="notice">الموقع حالياً نموذج أولي، وما فيهش حسابات حقيقية أو نظام تبليغ ومراقبة إداري أو محادثات مباشرة.</div></section>
+</main>
+<footer>© Bolgarinou — نموذج أولي تجريبي. يلزم تطوير خادم وقاعدة بيانات وحماية قبل الإطلاق التجاري.</footer>
+<script>
+const governors=["تونس","أريانة","بن عروس","منوبة","نابل","زغوان","بنزرت","باجة","جندوبة","الكاف","سليانة","سوسة","المنستير","المهدية","صفاقس","القيروان","القصرين","سيدي بوزيد","قابس","مدنين","تطاوين","قفصة","توزر","قبلي"];
+const gov=document.getElementById('gov'),formGov=document.getElementById('formGov');
+governors.forEach(g=>{gov.add(new Option(g,g));formGov.add(new Option(g,g))});
+let products=[
+{title:"هاتف ذكي مستعمل",price:450,category:"إلكترونيات",governorate:"تونس",city:"تونس",description:"حالة جيدة — مثال تجريبي",emoji:"📱"},
+{title:"كرسي مكتب",price:120,category:"أثاث",governorate:"صفاقس",city:"صفاقس",description:"نظيف وفي حالة طيبة — مثال تجريبي",emoji:"🪑"},
+{title:"كرة قدم",price:35,category:"رياضة",governorate:"سيدي بوزيد",city:"سيدي بوزيد",description:"مناسبة للتمارين — مثال تجريبي",emoji:"⚽"}
+];
+function render(){let q=document.getElementById('q').value.trim().toLowerCase(),c=document.getElementById('cat').value,g=gov.value;let shown=products.filter(p=>(!q||(p.title+" "+p.description+" "+p.city).toLowerCase().includes(q))&&(!c||p.category===c)&&(!g||p.governorate===g));document.getElementById('count').textContent=shown.length+" إعلان";
+document.getElementById('listings').innerHTML=shown.map(p=>`<article class="card"><div class="photo">${p.photo?`<img src="${p.photo}" alt="">`:p.emoji||"📦"}</div><div class="info"><span class="pill">${p.category}</span><h3>${esc(p.title)}</h3><div class="price">${Number(p.price).toLocaleString('fr-TN')} د.ت</div><p class="muted">${esc(p.governorate)}${p.city?" — "+esc(p.city):""}</p><p>${esc(p.description||"")}</p><div class="row"><span class="muted">إعلان تجريبي</span><button class="secondary" onclick="alert('المحادثة غير مفعّلة في النسخة التجريبية.')">اتصل بالبائع</button></div></div></article>`).join('')||'<p class="muted">ما لقيناش إعلانات مطابقة.</p>'}
+function esc(s){return String(s||"").replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
+document.getElementById('listingForm').addEventListener('submit',e=>{e.preventDefault();let f=e.target,fd=new FormData(f),file=fd.get('photo'),photo="";if(file&&file.size){let r=new FileReader();r.onload=()=>{save(r.result)};r.readAsDataURL(file)}else save("");function save(img){products.unshift({title:fd.get('title'),price:fd.get('price'),category:fd.get('category'),governorate:fd.get('governorate'),city:fd.get('city'),description:fd.get('description'),photo:img});render();f.reset();alert("تمت إضافة الإعلان في هذه الصفحة التجريبية فقط.")}});
+function rate(){document.getElementById('ratingMsg').textContent="شكراً على تقييمك! (تقييم تجريبي على هذا الجهاز فقط)."}
+render();
+</script>
+</body></html>
